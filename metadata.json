@@ -1,0 +1,5 @@
+{
+  "name": "DigitVision AI",
+  "description": "Handwritten digit recognition (0-9) powered by a Convolutional Neural Network trained on MNIST.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: digitvision-ai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: MODEL_PATH
+        value: models/digitvision_cnn.keras
+      - key: METRICS_PATH
+        value: models/digitvision_metrics.json

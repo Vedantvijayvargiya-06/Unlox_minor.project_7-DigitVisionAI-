@@ -1,0 +1,14 @@
+{
+  "architecture": "MLP (784 -> 128 ReLU -> 10 Softmax)",
+  "input_dim": 784,
+  "hidden_dim": 128,
+  "output_dim": 10,
+  "total_params": 101770,
+  "epochs": 5,
+  "batch_size": 64,
+  "train_samples": 60000,
+  "test_samples": 10000,
+  "test_accuracy": 0.9806,
+  "test_loss": 0.0634,
+  "note": "Lightweight pure-JS neural network trained on the real 60,000 MNIST dataset for the Node.js preview server when Python/TensorFlow is unavailable."
+}
