@@ -23,7 +23,7 @@ Commit `models/digitvision_cnn.keras` and `models/digitvision_metrics.json` to y
 2. In Render, click **New → Blueprint** (uses `render.yaml`) or **New → Web Service** connected to your repo.
 3. Confirm settings:
    - **Runtime**: Python 3.11 (`PYTHON_VERSION=3.11.9`)
-   - **Build Command**: `pip install --upgrade pip && pip install -r backend/requirements.txt`
+   - **Build Command**: `pip install --upgrade pip && pip install -r backend/requirements.txt && (test -f models/digitvision_cnn.keras || python -m backend.train --epochs 8)`
    - **Start Command**: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
    - **Health Check Path**: `/health`
 4. Set environment variables:

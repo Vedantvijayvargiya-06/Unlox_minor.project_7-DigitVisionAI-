@@ -3,7 +3,7 @@ services:
     name: digitvision-ai-api
     runtime: python
     plan: free
-    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt && (test -f models/digitvision_cnn.keras || python -m backend.train --epochs 8)
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
